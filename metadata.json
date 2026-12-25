@@ -1,0 +1,6 @@
+{
+  "name": "Celestial Birthday — 3D Cinematic Surprise",
+  "description": "A magical, cinematic 3D animated birthday surprise experience featuring an opening gift box, interactive birthday cake with candles, continuously moving 3D photo galleries, animated love letter, fireworks finale, countdown, and romantic music.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

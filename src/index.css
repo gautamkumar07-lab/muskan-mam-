@@ -1,0 +1,202 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-obsidian: #07030d;
+  --color-plum: #130724;
+  --color-royal: #230f3d;
+  --color-rose: #ff5c93;
+  --color-blush: #ffa8c8;
+  --color-champagne: #f5c86b;
+  --color-gold-deep: #c99438;
+  --color-starlight: #faf5ff;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #07030d;
+    color: #faf5ff;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    user-select: none;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #f5c86b;
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Pure compositor-only GPU-accelerated 3D floating animations */
+@keyframes floatPhotoA {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0px) rotateX(2deg) rotateY(-4deg) rotateZ(-1.2deg);
+  }
+  33% {
+    transform: translate3d(8px, -16px, 18px) rotateX(-3deg) rotateY(4deg) rotateZ(1deg);
+  }
+  66% {
+    transform: translate3d(-6px, -6px, -10px) rotateX(3deg) rotateY(2deg) rotateZ(-0.6deg);
+  }
+}
+
+@keyframes floatPhotoB {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0px) rotateX(-2deg) rotateY(5deg) rotateZ(1.4deg);
+  }
+  40% {
+    transform: translate3d(-10px, -18px, 24px) rotateX(4deg) rotateY(-3deg) rotateZ(-1.1deg);
+  }
+  75% {
+    transform: translate3d(7px, -5px, -8px) rotateX(-1deg) rotateY(-4deg) rotateZ(0.8deg);
+  }
+}
+
+@keyframes floatPhotoC {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0px) rotateX(3deg) rotateY(2deg) rotateZ(0.6deg);
+  }
+  50% {
+    transform: translate3d(11px, -22px, 16px) rotateX(-3deg) rotateY(-5deg) rotateZ(-1.6deg);
+  }
+}
+
+@keyframes shimmerGold {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes cursorBlink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+@keyframes subtleGlowBorder {
+  0%, 100% {
+    box-shadow: 0 18px 42px -12px rgba(0, 0, 0, 0.72), 0 0 22px rgba(255, 92, 147, 0.22), inset 0 0 0 1px rgba(245, 200, 107, 0.32);
+  }
+  50% {
+    box-shadow: 0 22px 48px -12px rgba(0, 0, 0, 0.78), 0 0 34px rgba(245, 200, 107, 0.32), inset 0 0 0 1px rgba(255, 168, 200, 0.48);
+  }
+}
+
+@keyframes digitFlipIn {
+  0% {
+    transform: translateY(10px) scale(0.95);
+    opacity: 0.3;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes title3DFloat {
+  0%, 100% {
+    transform: perspective(900px) translate3d(0px, 0px, 0px) rotateX(0deg) rotateY(-1.2deg);
+    filter: drop-shadow(0 6px 24px rgba(245, 200, 107, 0.28));
+  }
+  50% {
+    transform: perspective(900px) translate3d(0px, -6px, 14px) rotateX(3deg) rotateY(1.2deg);
+    filter: drop-shadow(0 12px 32px rgba(255, 92, 147, 0.34));
+  }
+}
+
+.text-gold-shimmer {
+  background: linear-gradient(100deg, #fae3a2 0%, #f5c86b 25%, #ff8cb8 50%, #f5c86b 75%, #fae3a2 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmerGold 7s linear infinite;
+}
+
+.title-3d-float {
+  animation: title3DFloat 5.2s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+.emoji-color {
+  color: initial;
+  -webkit-text-fill-color: initial;
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+}
+
+.photo-card-glow {
+  animation: subtleGlowBorder 4.5s ease-in-out infinite;
+  border-radius: 14px;
+}
+
+.animate-cursor-blink {
+  animation: cursorBlink 0.9s steps(1) infinite;
+}
+
+.animate-digit-flip {
+  animation: digitFlipIn 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.perspective-stage {
+  perspective: 1300px;
+  transform-style: preserve-3d;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.custom-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(245, 200, 107, 0.35) rgba(19, 7, 36, 0.4);
+}
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scroll::-webkit-scrollbar-track {
+  background: rgba(19, 7, 36, 0.4);
+  border-radius: 999px;
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: rgba(245, 200, 107, 0.38);
+  border-radius: 999px;
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .text-gold-shimmer,
+  .photo-card-glow,
+  .animate-cursor-blink {
+    animation: none !important;
+  }
+}
